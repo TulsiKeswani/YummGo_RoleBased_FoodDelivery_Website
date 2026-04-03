@@ -1,0 +1,9 @@
+import jwt from "jsonwebtoken";
+export const genrateToken = async (userId) => {
+    try {
+        const token = await jwt.sign({userId},process.env.JWT_SECRET,{expiresIn: "15d"});
+        return token
+    } catch (error) {
+        console.log(error)
+    }
+}
